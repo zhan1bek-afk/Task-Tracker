@@ -1,19 +1,19 @@
 # Распределение работы и порядок слияния через GitHub
 
-## Участник 1 — архитектура, ORM, модели и база данных
+## Таниев Расул — архитектура, ORM, модели и база данных
 - `config/` (настройки, URL), структура приложений, `common/roles.py`;
 - модели `Project` и `Task`, связи `ForeignKey` / `ManyToManyField`, миграции (`projects/`, `tasks/`);
 - кастомные queryset-методы `visible_to`, `involving`, `editable_by` (основа защиты от IDOR);
 - группа «Менеджеры» и её права (`accounts/setup.py`), команда `seed_demo`;
 - админ-панель (`admin.py`).
 
-## Участник 2 — интерфейс, шаблоны, формы, регистрация и вход
+## Жанибек Нурбакыт — интерфейс, шаблоны, формы, регистрация и вход
 - `templates/`, `static/` (боковая панель, карточки проектов, таблица задач, цветные статусы, тёмная тема);
 - формы `ProjectForm`, `TaskForm`, `RegisterForm`, `ProfileForm`;
 - приложение `accounts` (регистрация, вход/выход, личный кабинет);
 - CBV `projects/views.py` и `tasks/views.py` (`LoginRequiredMixin`, `PermissionRequiredMixin`) — совместно с участником 1.
 
-## Участник 3 — REST API, тесты, Docker, CI
+## Мурат Нурсат — REST API, тесты, Docker, CI
 - приложение `api/` (сериализаторы, `ModelViewSet`, `DefaultRouter`, права, Browsable API);
 - все тесты (`*/tests/`), включая тест IDOR и `APITestCase`;
 - `Dockerfile`, `docker-compose.yml`, `.env.example`;

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Проекты{% endblock %}
+{% block page_title %}Проекты{% endblock %}
+{% block page_actions %}
+  {% if perms.projects.add_project %}
+    <a class="btn btn-primary" href="{% url 'projects:create' %}">+ Новый проект</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% if projects %}
+<div class="grid">
+  {% for project in projects %}
+    <a class="card project-card" href="{{ project.get_absolute_url }}">
+      <h3>{{ project.name }}</h3>
+      <p class="muted clamp">{{ project.description|default:"Без описания" }}</p>
+      <div class="progress"><div class="progress-bar" style="width: {{ project.progress_percent }}%"></div></div>
+      <div class="project-meta">
+        <span>{{ project.tasks_done }} / {{ project.tasks_total }} задач</span>
+        <span>{{ project.progress_percent }}%</span>
+      </div>
+      <div class="muted small">Владелец: {{ project.owner.username }}</div>
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty">
+  <p>Вам пока не доступно ни одного проекта.</p>
+  {% if perms.projects.add_project %}
+    <a class="btn btn-primary" href="{% url 'projects:create' %}">Создать проект</a>
+  {% else %}
+    <p class="muted">Попросите менеджера добавить вас в проект.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

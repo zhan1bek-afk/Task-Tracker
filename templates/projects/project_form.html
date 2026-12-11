@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Редактирование проекта{% else %}Новый проект{% endif %}{% endblock %}
+{% block page_title %}{% if object %}Редактирование проекта{% else %}Новый проект{% endif %}{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/_form_fields.html" %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+      <a class="btn btn-ghost" href="{% url 'projects:list' %}">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block auth_content %}
+<h2>Вход в аккаунт</h2>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% include "partials/_form_fields.html" %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit" class="btn btn-primary btn-block">Войти</button>
+</form>
+<p class="muted center">Нет аккаунта? <a href="{% url 'accounts:register' %}">Зарегистрироваться</a></p>
+{% endblock %}

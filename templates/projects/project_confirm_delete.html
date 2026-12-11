@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Удаление проекта{% endblock %}
+{% block page_title %}Удаление проекта{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <p>Удалить проект <strong>{{ project.name }}</strong>? Все его задачи будут удалены безвозвратно.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-danger">Да, удалить</button>
+      <a class="btn btn-ghost" href="{{ project.get_absolute_url }}">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

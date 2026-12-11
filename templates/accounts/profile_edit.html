@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Редактирование профиля{% endblock %}
+{% block page_title %}Редактирование профиля{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/_form_fields.html" %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+      <a class="btn btn-ghost" href="{% url 'accounts:profile' %}">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

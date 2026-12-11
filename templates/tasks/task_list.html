@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Мои задачи{% endblock %}
+{% block page_title %}{% if show_all %}Все задачи{% else %}Мои задачи{% endif %}{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-primary" href="{% url 'tasks:create' %}">+ Новая задача</a>
+{% endblock %}
+{% block content %}
+<div class="filters">
+  <a class="chip {% if not current_status %}active{% endif %}" href="?{% if show_all %}scope=all{% endif %}">Все</a>
+  {% for value, label in status_choices %}
+    <a class="chip chip--{{ value }} {% if current_status == value %}active{% endif %}" href="?status={{ value }}{% if show_all %}&scope=all{% endif %}">{{ label }}</a>
+  {% endfor %}
+  {% if perms.projects.view_all_projects %}
+    <span class="spacer"></span>
+    {% if show_all %}
+      <a class="chip" href="?">Только мои</a>
+    {% else %}
+      <a class="chip" href="?scope=all">Показать все (менеджер)</a>
+    {% endif %}
+  {% endif %}
+</div>
+
+<section class="card">
+  {% if tasks %}
+    {% include "tasks/_task_table.html" with show_project=True %}
+  {% else %}
+    <div class="empty">
+      <p>Задач не найдено.</p>
+      <a class="btn btn-primary" href="{% url 'tasks:create' %}">Создать задачу</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

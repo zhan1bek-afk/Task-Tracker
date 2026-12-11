@@ -1,0 +1,78 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Task Tracker{% endblock %} · Task Tracker</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme) { document.documentElement.setAttribute("data-theme", theme); }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{% url 'accounts:profile' %}"><span class="brand-mark">✓</span> Task Tracker</a>
+    <nav class="nav">
+      <a class="nav-link {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}" href="{% url 'accounts:profile' %}">Личный кабинет</a>
+      <a class="nav-link {% if request.resolver_match.app_name == 'projects' %}active{% endif %}" href="{% url 'projects:list' %}">Проекты</a>
+      <a class="nav-link {% if request.resolver_match.app_name == 'tasks' %}active{% endif %}" href="{% url 'tasks:list' %}">Мои задачи</a>
+      {% if perms.projects.add_project %}
+        <span class="nav-title">Управление</span>
+        <a class="nav-link" href="{% url 'projects:create' %}">Новый проект</a>
+      {% endif %}
+      <span class="nav-title">Разработчикам</span>
+      <a class="nav-link" href="{% url 'api:api-root' %}">REST API</a>
+      {% if user.is_staff %}
+        <a class="nav-link" href="{% url 'admin:index' %}">Админ-панель</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-box">
+        <div class="avatar">{{ user.username|slice:":1"|upper }}</div>
+        <div>
+          <div class="user-name">{{ user.get_full_name|default:user.username }}</div>
+          <div class="user-role">{% if perms.projects.view_all_projects %}Менеджер{% else %}Пользователь{% endif %}</div>
+        </div>
+      </div>
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-ghost btn-block">Выйти</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="btn btn-ghost menu-toggle" id="menu-toggle" aria-label="Меню">☰</button>
+      <h1 class="page-title">{% block page_title %}{% endblock %}</h1>
+      <div class="topbar-actions">
+        {% block page_actions %}{% endblock %}
+        <button type="button" class="btn btn-ghost" id="theme-toggle" title="Сменить тему">◐</button>
+      </div>
+    </header>
+    <main class="content">
+      {% include "partials/_messages.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% else %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="brand brand-center"><span class="brand-mark">✓</span> Task Tracker</div>
+    {% include "partials/_messages.html" %}
+    {% block auth_content %}{% endblock %}
+  </div>
+  <button type="button" class="btn btn-ghost theme-fab" id="theme-toggle" title="Сменить тему">◐</button>
+</div>
+{% endif %}
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

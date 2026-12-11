@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }}{% endblock %}
+{% block page_title %}{{ task.title }}{% endblock %}
+{% block page_actions %}
+  {% if can_edit %}
+    <a class="btn btn-ghost" href="{% url 'tasks:update' task.pk %}">Изменить</a>
+    <a class="btn btn-danger" href="{% url 'tasks:delete' task.pk %}">Удалить</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+<section class="card">
+  <dl class="details">
+    <dt>Статус</dt>
+    <dd><span class="badge badge--{{ task.status }}">{{ task.get_status_display }}</span> {% include "tasks/_status_form.html" %}</dd>
+    <dt>Проект</dt>
+    <dd><a href="{{ task.project.get_absolute_url }}">{{ task.project.name }}</a></dd>
+    <dt>Исполнитель</dt>
+    <dd>{{ task.assignee.username|default:"не назначен" }}</dd>
+    <dt>Автор</dt>
+    <dd>{{ task.created_by.username|default:"—" }}</dd>
+    <dt>Срок выполнения</dt>
+    <dd class="{% if task.is_overdue %}overdue{% endif %}">{{ task.due_date|date:"d.m.Y"|default:"не задан" }}{% if task.is_overdue %} (просрочена){% endif %}</dd>
+    <dt>Создана</dt>
+    <dd>{{ task.created_at|date:"d.m.Y H:i" }}</dd>
+    <dt>Описание</dt>
+    <dd>{{ task.description|default:"Описание не указано."|linebreaksbr }}</dd>
+  </dl>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block page_title %}Личный кабинет{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-primary" href="{% url 'tasks:create' %}">+ Новая задача</a>
+{% endblock %}
+{% block content %}
+<section class="card profile-card">
+  <div class="avatar avatar-lg">{{ user.username|slice:":1"|upper }}</div>
+  <div class="profile-info">
+    <h2>{{ user.get_full_name|default:user.username }}</h2>
+    <p class="muted">@{{ user.username }}{% if user.email %} · {{ user.email }}{% endif %}</p>
+    <span class="badge badge--role">{{ role }}</span>
+  </div>
+  <a class="btn btn-ghost" href="{% url 'accounts:profile_edit' %}">Редактировать профиль</a>
+</section>
+
+<section class="stats">
+  {% for stat in stats %}
+    <a class="stat stat--{{ stat.value }}" href="{% url 'tasks:list' %}?status={{ stat.value }}">
+      <div class="stat-value">{{ stat.count }}</div>
+      <div class="stat-label">{{ stat.label }}</div>
+    </a>
+  {% endfor %}
+  <div class="stat stat--overdue">
+    <div class="stat-value">{{ overdue_count }}</div>
+    <div class="stat-label">Просрочено</div>
+  </div>
+  <a class="stat" href="{% url 'projects:list' %}">
+    <div class="stat-value">{{ projects_count }}</div>
+    <div class="stat-label">Проектов</div>
+  </a>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Последние задачи</h2>
+    <a href="{% url 'tasks:list' %}">Все задачи →</a>
+  </div>
+  {% if recent_tasks %}
+    {% include "tasks/_task_table.html" with tasks=recent_tasks show_project=True %}
+  {% else %}
+    <p class="muted">Пока нет задач, назначенных вам или созданных вами.</p>
+  {% endif %}
+</section>
+{% endblock %}

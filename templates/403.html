@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Доступ запрещён{% endblock %}
+{% block page_title %}403 — Доступ запрещён{% endblock %}
+{% block content %}
+<div class="card empty">
+  <p>У вас недостаточно прав для этого действия. Эта возможность доступна только менеджерам.</p>
+  <a class="btn btn-primary" href="{% url 'accounts:profile' %}">В личный кабинет</a>
+</div>
+{% endblock %}
+{% block auth_content %}
+<h2>403 — Доступ запрещён</h2>
+<p class="muted">Недостаточно прав.</p>
+<a class="btn btn-primary btn-block" href="{% url 'accounts:login' %}">Войти</a>
+{% endblock %}

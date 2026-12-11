@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block page_title %}{{ project.name }}{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-primary" href="{% url 'tasks:create' %}?project={{ project.pk }}">+ Задача</a>
+  {% if perms.projects.change_project %}
+    <a class="btn btn-ghost" href="{% url 'projects:update' project.pk %}">Изменить</a>
+  {% endif %}
+  {% if perms.projects.delete_project %}
+    <a class="btn btn-danger" href="{% url 'projects:delete' project.pk %}">Удалить</a>
+  {% endif %}
+{% endblock %}
+{% block content %}
+<section class="card">
+  <p>{{ project.description|default:"Описание не указано." }}</p>
+  <div class="muted small">
+    Владелец: <strong>{{ project.owner.username }}</strong> ·
+    Создан: {{ project.created_at|date:"d.m.Y" }} ·
+    Участники:
+    {% for member in project.members.all %}{{ member.username }}{% if not forloop.last %}, {% endif %}{% empty %}нет{% endfor %}
+  </div>
+</section>
+
+<div class="board">
+  {% for column in columns %}
+    <section class="column column--{{ column.value }}">
+      <h3>{{ column.label }} <span class="count">{{ column.tasks|length }}</span></h3>
+      {% for task in column.tasks %}
+        <div class="card task-card">
+          <a href="{{ task.get_absolute_url }}"><strong>{{ task.title }}</strong></a>
+          <div class="muted small">
+            {{ task.assignee.username|default:"не назначен" }}
+            {% if task.due_date %} · <span class="{% if task.is_overdue %}overdue{% endif %}">до {{ task.due_date|date:"d.m.Y" }}</span>{% endif %}
+          </div>
+          {% include "tasks/_status_form.html" %}
+        </div>
+      {% empty %}
+        <p class="muted small">Нет задач</p>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

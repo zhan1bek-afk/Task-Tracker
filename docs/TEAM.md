@@ -1,6 +1,6 @@
 # Распределение работы и порядок слияния через GitHub
 
-## Жанибек Нурбакыт — основной разработчик: архитектура, модели, права доступа, CBV и REST API
+## Жанибек Нурбакыт — архитектура, модели, права доступа, CBV и REST API
 - `config/` (настройки, URL), структура приложений, `common/roles.py`;
 - модели `Project` и `Task`, связи `ForeignKey` / `ManyToManyField`, миграции (`projects/`, `tasks/`);
 - кастомные queryset-методы `visible_to`, `involving`, `editable_by` (основа защиты от IDOR);
